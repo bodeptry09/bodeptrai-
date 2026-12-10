@@ -9,7 +9,7 @@
 <title>BO — Personal Bio</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   --bg: #080811;
@@ -37,11 +37,14 @@ body {
     radial-gradient(ellipse at 85% 80%, #101e42 0%, transparent 40%),
     var(--bg);
   color: var(--white);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter', sans-serif;
+font-weight: 400;
+-webkit-font-smoothing: antialiased;
+text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Sao băng */
+/* Mưa  */
 #meteorCanvas {
   position: fixed;
   inset: 0;
@@ -116,11 +119,11 @@ body {
   color: var(--cyan);
   letter-spacing: 6px;
   font-size: 12px;
-  font-family: Orbitron, sans-serif;
+  font-family: Space Grotesk, sans-serif;
 }
 
 .banner-content h1 {
-  font-family: Orbitron, sans-serif;
+  font-family: Space Grotesk, sans-serif;
   font-size: clamp(32px, 7vw, 58px);
   margin: 12px 0;
   font-weight: 800;
@@ -183,7 +186,7 @@ body {
 }
 
 .intro h2 {
-  font-family: Orbitron, sans-serif;
+  font-family: Space Grotesk, sans-serif;
   font-size: 19px;
   margin-bottom: 10px;
   color: #d8b4fe;
@@ -198,7 +201,7 @@ body {
 /* Social links */
 .section-title {
   text-align: center;
-  font-family: Orbitron, sans-serif;
+  font-family: Space Grotesk, sans-serif;
   font-size: 15px;
   letter-spacing: 4px;
   margin: 32px 0 18px;
@@ -262,7 +265,7 @@ body {
 }
 
 .music-box h3 {
-  font-family: Orbitron, sans-serif;
+  font-family: Space Grotesk, sans-serif;
   font-size: 14px;
   margin-bottom: 8px;
   color: #d8b4fe;
@@ -297,6 +300,62 @@ footer span {
 }
 
 /* Mobile */
+  /* Typography - Modern Gaming */
+body {
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: -0.2px;
+}
+
+.banner-content .small {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.banner-content p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.intro h2 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+.intro p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.section-title {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.social strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.social small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.music-box h3 {
+  font-size: 16px;
+}
+
+.music-box p {
+  font-size: 14px;
+}
+
+footer {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+}
 @media (max-width: 600px) {
   .container { padding-top: 25px; }
   .banner { min-height: 175px; }
