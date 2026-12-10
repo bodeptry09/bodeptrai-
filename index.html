@@ -245,6 +245,24 @@
   }
   .chip.pink{color:#ffb8d4;background:rgba(255,61,154,.08);border-color:rgba(255,61,154,.3)}
   .chip.lime{color:#dcffa3;background:rgba(199,255,74,.07);border-color:rgba(199,255,74,.28)}
+  /* ---------- bộ đếm lượt xem ---------- */
+  .visit{
+    display:flex;align-items:center;gap:8px;
+    margin-top:14px;padding-top:12px;
+    border-top:1px solid rgba(120,220,255,.12);
+  }
+  .visit__ico{flex:none;width:15px;height:15px;fill:#6f8fb8}
+  .visit__label{
+    font-size:10px;font-weight:800;letter-spacing:.18em;
+    text-transform:uppercase;color:#6f8fb8;
+  }
+  .visit__num{
+    margin-left:auto;font-size:16px;font-weight:900;color:#fff;
+    font-variant-numeric:tabular-nums;
+    text-shadow:0 0 14px rgba(63,242,255,.75);
+  }
+  .visit__num.is-live{color:#c7ff4a;text-shadow:0 0 14px rgba(199,255,74,.6)}
+
   /* ---------- cards ---------- */
   .card{
     position:relative;overflow:hidden;
@@ -637,6 +655,12 @@
           <span class="chip">LV. 99</span>
           <span class="chip pink">GGWP</span>
           <span class="chip lime">HACKER </span>
+        </div>
+
+        <div class="visit">
+          <svg class="visit__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.6 5 2.6 9.6 1.8 12c.8 2.4 4.8 7 10.2 7s9.4-4.6 10.2-7C21.4 9.6 17.4 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+          <span class="visit__label">Lượt ghé thăm</span>
+          <strong class="visit__num" id="visitCount">0</strong>
         </div>
       </section>
       <section class="card bio reveal" style="--d:.1s">
@@ -1325,6 +1349,52 @@
     });
   }
   paintVolume();
+
+  /* ---------- bộ đếm lượt xem ---------- */
+  var visitEl = document.getElementById('visitCount');
+  var VISIT_KEY = 'bodeptry-bio-visits-v1';
+
+  function showVisit(n) {
+    if (!visitEl) return;
+    visitEl.textContent = Number(n || 0).toLocaleString('vi-VN');
+  }
+
+  function countUp(target) {
+    if (!visitEl || reduce) { showVisit(target); return; }
+    var t0 = performance.now(), dur = 900;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      visitEl.textContent = Math.round(target * eased).toLocaleString('vi-VN');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (visitEl) {
+    // dự phòng: không có mạng thì đếm theo trình duyệt này
+    var localVisits = 0;
+    try {
+      localVisits = parseInt(localStorage.getItem(VISIT_KEY) || '0', 10) || 0;
+      localStorage.setItem(VISIT_KEY, String(localVisits + 1));
+    } catch (e) {}
+
+    if (window.fetch) {
+      fetch('https://countapi.mileshilliard.com/api/v1/hit/' + VISIT_KEY)
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.value !== undefined) {
+            visitEl.classList.add('is-live');
+            countUp(Number(d.value));
+          } else {
+            showVisit(localVisits + 1);
+          }
+        })
+        .catch(function () { showVisit(localVisits + 1); });
+    } else {
+      showVisit(localVisits + 1);
+    }
+  }
 
   /* ---------- acc thả xuống ---------- */
   var accCard = document.getElementById('accCard');
