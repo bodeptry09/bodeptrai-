@@ -4,359 +4,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090611">
-<meta name="description" content="Bio cá nhân của bodeptrai">
-<title>bodeptrai | Personal Bio</title>
+<meta name="theme-color" content="#080811">
+<meta name="description" content="Bio cá nhân của BO - Gaming, Anime và kết nối.">
+<title>BO — Personal Bio</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg:#090611;
-  --panel:rgba(22,14,38,.85);
-  --purple:#a855f7;
-  --pink:#ec4899;
-  --text:#f5efff;
-  --muted:#b9aacb;
+  --bg: #080811;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+  --white: #f8f7ff;
 }
 
-* { box-sizing:border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L24 19 L16 20 L20 28 L16 30 L12 21 L7 27 Z' fill='%23ec4899' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 5 3, auto;
+}
+
+a, button, iframe {
+  cursor: pointer;
+}
 
 body {
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  font-family:Inter,sans-serif;
+  min-height: 100vh;
   background:
-    radial-gradient(ellipse at 15% 15%,rgba(126,34,206,.28),transparent 38%),
-    radial-gradient(ellipse at 85% 80%,rgba(219,39,119,.16),transparent 35%),
+    radial-gradient(ellipse at 15% 15%, #31104d 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 80%, #101e42 0%, transparent 40%),
     var(--bg);
-  display:grid;
-  place-items:center;
-  padding:28px 16px;
-  overflow-x:hidden;
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
 }
 
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.22;
+/* Sao băng */
+#meteorCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hiệu ứng kính đọng nước */
+.glass-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .22;
   background-image:
-    linear-gradient(rgba(168,85,247,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(168,85,247,.12) 1px,transparent 1px);
-  background-size:48px 48px;
+    radial-gradient(ellipse at 12% 25%, #ffffff55 0px, transparent 3px),
+    radial-gradient(ellipse at 28% 65%, #ffffff44 0px, transparent 4px),
+    radial-gradient(ellipse at 76% 20%, #ffffff55 0px, transparent 3px),
+    radial-gradient(ellipse at 90% 72%, #ffffff44 0px, transparent 5px),
+    radial-gradient(ellipse at 55% 88%, #ffffff33 0px, transparent 4px);
+  background-size: 170px 210px, 230px 250px, 190px 230px, 240px 200px, 200px 190px;
+  animation: droplets 12s linear infinite;
 }
 
-.orb {
-  position:fixed;
-  width:260px;
-  height:260px;
-  border-radius:50%;
-  filter:blur(85px);
-  opacity:.22;
-  pointer-events:none;
-  animation:float 9s ease-in-out infinite alternate;
+@keyframes droplets {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 20px 180px, -20px 200px, 15px 160px, -10px 190px, 20px 170px; }
 }
 
-.orb.one {
-  background:#9333ea;
-  top:8%;
-  left:-100px;
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 92%);
+  margin: auto;
+  padding: 55px 0 35px;
 }
 
-.orb.two {
-  background:#db2777;
-  bottom:5%;
-  right:-110px;
-  animation-delay:-4s;
+/* Banner */
+.banner {
+  position: relative;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #ffffff22;
+  border-radius: 22px;
+  background:
+    linear-gradient(120deg, #160c27dd, #111827cc),
+    url("avatar.png") center 35% / cover;
+  box-shadow: 0 0 35px #a855f722;
+  transform-style: preserve-3d;
+  transition: transform .15s ease-out;
 }
 
-@keyframes float {
-  to { transform:translate(35px,-28px) scale(1.15); }
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080811dd, #08081166, #080811dd);
 }
 
-.card {
-  position:relative;
-  width:min(100%,480px);
-  padding:34px 28px 26px;
-  text-align:center;
-  border:1px solid rgba(192,132,252,.3);
-  border-radius:28px;
-  background:var(--panel);
-  backdrop-filter:blur(18px);
-  box-shadow:0 0 55px rgba(147,51,234,.16);
-  animation:rise .8s ease both;
+.banner-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
 }
 
-@keyframes rise {
-  from { opacity:0; transform:translateY(22px); }
-  to { opacity:1; transform:none; }
+.banner-content .small {
+  color: var(--cyan);
+  letter-spacing: 6px;
+  font-size: 12px;
+  font-family: Orbitron, sans-serif;
 }
 
-.avatar-wrap {
-  width:116px;
-  height:116px;
-  margin:0 auto 18px;
-  padding:4px;
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  box-shadow:0 0 28px rgba(168,85,247,.5);
+.banner-content h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(32px, 7vw, 58px);
+  margin: 12px 0;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, #c084fc, #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 25px #a855f755;
+}
+
+.banner-content p {
+  color: #ddd5eb;
+  letter-spacing: 3px;
+}
+
+/* Profile */
+.profile {
+  text-align: center;
+  margin-top: -55px;
+  position: relative;
+  z-index: 3;
 }
 
 .avatar {
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  object-fit:cover;
-  background:#1a1028;
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 4px solid #c084fc;
+  box-shadow: 0 0 20px #a855f7, 0 0 55px #a855f755;
+  background: #171124;
 }
 
-h1 {
-  margin:0;
-  font:800 clamp(25px,7vw,34px) Orbitron,sans-serif;
-  letter-spacing:1px;
-  text-shadow:0 0 18px rgba(192,132,252,.55);
-}
-
-.tagline {
-  margin:10px 0 16px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.status {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  border:1px solid rgba(74,222,128,.25);
-  border-radius:99px;
-  padding:7px 12px;
-  color:#86efac;
-  background:rgba(34,197,94,.08);
-  font-size:12px;
-  font-weight:700;
+.online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  margin-top: 13px;
+  border: 1px solid #22c55e66;
+  border-radius: 30px;
+  background: #22c55e12;
+  color: #86efac;
+  font-weight: 700;
+  font-size: 14px;
 }
 
 .dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#4ade80;
-  box-shadow:0 0 10px #4ade80;
-  animation:pulse 1.8s infinite;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
 }
 
-@keyframes pulse {
-  50% { opacity:.35; }
+.intro {
+  margin: 27px auto;
+  text-align: center;
 }
 
-.about {
-  margin:22px 0 20px;
-  padding:15px;
-  border:1px solid rgba(168,85,247,.18);
-  border-radius:16px;
-  background:rgba(168,85,247,.06);
-  color:#d8c9e8;
-  font-size:13px;
-  line-height:1.7;
+.intro h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  margin-bottom: 10px;
+  color: #d8b4fe;
 }
 
+.intro p {
+  font-size: 20px;
+  color: #d5d0e1;
+  line-height: 1.6;
+}
+
+/* Social links */
 .section-title {
-  margin:22px 0 12px;
-  color:#c4a5fd;
-  font:600 11px Orbitron,sans-serif;
-  letter-spacing:2px;
+  text-align: center;
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  margin: 32px 0 18px;
+  color: var(--cyan);
 }
 
-.links {
-  display:grid;
-  gap:11px;
+.socials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
 }
 
-.link {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:49px;
-  padding:12px;
-  color:white;
-  text-decoration:none;
-  border:1px solid rgba(192,132,252,.28);
-  border-radius:13px;
-  background:linear-gradient(100deg,rgba(126,34,206,.18),rgba(219,39,119,.10));
-  font-weight:650;
-  font-size:14px;
-  transition:.2s;
+.social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  background: #ffffff09;
+  color: white;
+  text-decoration: none;
+  transition: .25s;
+  backdrop-filter: blur(12px);
 }
 
-.link:hover {
-  transform:translateY(-3px);
-  border-color:#c084fc;
-  box-shadow:0 8px 24px rgba(168,85,247,.2);
+.social:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+  background: #a855f722;
+  box-shadow: 0 0 22px #a855f733;
 }
 
-.music {
-  width:100%;
-  margin-top:18px;
-  padding:13px;
-  border:1px solid rgba(192,132,252,.3);
-  border-radius:13px;
-  color:#e9d5ff;
-  background:rgba(168,85,247,.12);
-  cursor:pointer;
-  font:600 13px Inter,sans-serif;
+.social-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  font-size: 20px;
 }
 
-.music:hover {
-  background:rgba(168,85,247,.25);
+.social strong {
+  display: block;
+  font-size: 18px;
 }
 
-.music-status {
-  color:#b9aacb;
-  font-size:11px;
-  margin-top:9px;
-  min-height:15px;
+.social small {
+  color: #aaa4bd;
+  font-size: 13px;
 }
 
-audio { display:none; }
+/* Music */
+.music-box {
+  padding: 20px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  background: #ffffff09;
+  backdrop-filter: blur(12px);
+}
 
+.music-box h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #d8b4fe;
+}
+
+.music-box p {
+  color: #aaa4bd;
+  margin-bottom: 15px;
+}
+
+.music-box iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 160px;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Footer */
 footer {
-  margin-top:24px;
-  color:#81718f;
-  font-size:11px;
+  text-align: center;
+  margin-top: 38px;
+  color: #8d879d;
+  font-size: 15px;
+  letter-spacing: 1px;
 }
 
-@media(max-width:390px) {
-  .card { padding:28px 19px 22px; }
+footer span {
+  color: #ec4899;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation:none!important;
-    transition:none!important;
-  }
+/* Mobile */
+@media (max-width: 600px) {
+  .container { padding-top: 25px; }
+  .banner { min-height: 175px; }
+  .socials { grid-template-columns: 1fr; }
+  .avatar { width: 110px; height: 110px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="orb one"></div>
-<div class="orb two"></div>
+<canvas id="meteorCanvas"></canvas>
+<div class="glass-rain"></div>
 
-<main class="card">
+<main class="container">
 
-  <div class="avatar-wrap">
-    <img
-      class="avatar"
-      src="ảnh."
-      alt="Avatar bodeptrai"
-      onerror="this.style.display='none';this.parentElement.innerHTML='<div style=&quot;color:white;padding-top:38px;font-weight:bold&quot;>BD</div>'"
-    >
-  </div>
+  <header class="banner" id="banner">
+    <div class="banner-content">
+      <div class="small">WELCOME TO MY WORLD</div>
+      <h1>BODEPTRAI</h1>
+      <p>GAMING • ANIME • PERSONAL BIO</p>
+    </div>
+  </header>
 
-  <h1>bodeptrai</h1>
-
-  <p class="tagline">
-
-  </p>
-
-  <div class="status">
-    <span class="dot"></span>
-    ONLINE
-  </div>
-
-  <section class="about">
-    Hello bro dã đến với trang bio của bodeptrai =)) 🎮<br>
-    Ở đây có tất cả trang cá nhân về mình.<br>
-    Cảm ơn bạn đã ghé thăm!
+  <section class="profile">
+    <img class="avatar" src="avatar.png" alt="Avatar của BO"
+         onerror="this.style.display='none'">
+    <br>
+    <div class="online">
+      <span class="dot"></span>
+      ONLINE
+    </div>
   </section>
 
-  <div class="section-title">CONNECT WITH ME</div>
+  <section class="intro">
+    <h2>HELLO, I'M BO 👾</h2>
+    <p>
+      tôi là bo =))<br>
+      dưới đây là 1 số trang cá nhân của tôi
+    </p>
+  </section>
 
-  <nav class="links">
+  <h2 class="section-title">✦ CONNECT WITH ME ✦</h2>
 
-    <a class="link"
+  <section class="socials">
+
+    <a class="social"
        href="https://www.facebook.com/minh.quan.209732?locale=vi_VN"
        target="_blank" rel="noopener noreferrer">
-       f Facebook Minh Quân 
+      <div class="social-icon">f</div>
+      <div>
+        <strong>Facebook</strong>
+        <small>Trang cá nhân của tôi</small>
+      </div>
     </a>
 
-    <a class="link"
+    <a class="social"
        href="https://www.tiktok.com/@minhwuanmisse"
        target="_blank" rel="noopener noreferrer">
-       ♪ TikTok · bodeptrai
+      <div class="social-icon">♪</div>
+      <div>
+        <strong>TikTok</strong>
+        <small>@minhwuanmisse</small>
+      </div>
     </a>
 
-    <a class="link"
+    <a class="social"
        href="https://discord.gg/Z9C8gnqXV"
        target="_blank" rel="noopener noreferrer">
-       ◈ Discord · BDTxhamter
+      <div class="social-icon">🎮</div>
+      <div>
+        <strong>Discord</strong>
+        <small>Tham gia máy chủ</small>
+      </div>
     </a>
 
-  </nav>
+    <a class="social"
+       href="https://zalo.me/0357293951"
+       target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">Z</div>
+      <div>
+        <strong>Zalo</strong>
+        <small>Liên hệ với tôi</small>
+      </div>
+    </a>
 
-  <button class="music" id="musicBtn">
-    ♫ Bật nhạc 
-  </button>
+  </section>
 
-  <div class="music-status" id="musicStatus">
-    Nhấn nút để phát nhạc
-  </div>
+  <h2 class="section-title">✦ MY MUSIC ✦</h2>
 
-  <!-- File MP3 phải tên music.mp3 -->
-  <audio id="bgMusic" src="music.mp3" loop preload="metadata"></audio>
+  <section class="music-box">
+    <h3>♫ MUSIC PLAYER</h3>
+    <p>Nghe một chút nhạc khi ghé thăm bio của tôi.</p>
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/pksbFdZF4s4"
+      title="YouTube music player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </section>
 
   <footer>
-    © <span id="year"></span> BODEP TRAI · MADE WITH ✦
+    CẢM ƠN ĐÃ GHÉ THĂM <span>♥</span><br>
+    <small>© 2026 BO — PERSONAL BIO</small>
   </footer>
 
 </main>
 
 <script>
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+// Sao băng
+const canvas = document.getElementById("meteorCanvas");
+const ctx = canvas.getContext("2d");
 
-const audio = document.getElementById('bgMusic');
-const btn = document.getElementById('musicBtn');
-const status = document.getElementById('musicStatus');
+let width, height;
+let meteors = [];
 
-btn.addEventListener('click', async function() {
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
 
-  if (audio.paused) {
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
 
-    try {
-      await audio.play();
+function createMeteor() {
+  return {
+    x: Math.random() * width + 100,
+    y: Math.random() * height * -0.5,
+    length: Math.random() * 100 + 50,
+    speed: Math.random() * 5 + 3,
+    opacity: Math.random() * 0.6 + 0.3
+  };
+}
 
-      btn.textContent = 'Ⅱ Tạm dừng nhạc';
-      status.textContent = 'Đang phát nhạc ♫';
+for (let i = 0; i < 12; i++) {
+  meteors.push(createMeteor());
+}
 
-    } catch (error) {
+function animateMeteors() {
+  ctx.clearRect(0, 0, width, height);
 
-      btn.textContent = '♫ Thử phát lại';
-      status.textContent = 'Không phát được nhạc. Kiểm tra file MP3.';
+  meteors.forEach((m, i) => {
+    const gradient = ctx.createLinearGradient(
+      m.x, m.y, m.x - m.length, m.y + m.length
+    );
 
-      console.error(error);
+    gradient.addColorStop(0, `rgba(255,255,255,${m.opacity})`);
+    gradient.addColorStop(1, "rgba(168,85,247,0)");
+
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(m.x, m.y);
+    ctx.lineTo(m.x - m.length, m.y + m.length);
+    ctx.stroke();
+
+    m.x -= m.speed;
+    m.y += m.speed;
+
+    if (m.y > height + 100 || m.x < -100) {
+      meteors[i] = createMeteor();
     }
+  });
 
-  } else {
+  requestAnimationFrame(animateMeteors);
+}
 
-    audio.pause();
+animateMeteors();
 
-    btn.textContent = '♫ Bật nhạc nền';
-    status.textContent = 'Nhạc đã tạm dừng';
+// Banner lắc nhẹ theo chuột
+const banner = document.getElementById("banner");
 
-  }
+document.addEventListener("mousemove", (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5);
+  const y = (e.clientY / window.innerHeight - 0.5);
 
+  banner.style.transform =
+    `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
 });
 
-audio.addEventListener('error', function() {
-  status.textContent = 'Không tìm thấy music.mp3 hoặc file không hợp lệ';
+document.addEventListener("mouseleave", () => {
+  banner.style.transform =
+    "perspective(900px) rotateY(0deg) rotateX(0deg)";
 });
-
 </script>
 
 </body>
