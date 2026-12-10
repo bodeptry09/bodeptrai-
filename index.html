@@ -58,9 +58,9 @@
     <div class="status"><span class="dot"></span> ONLINE</div>
 
     <section class="about">
-      Chào mừng đến với góc nhỏ của mình! 🎮<br>
-      Thích gaming, âm nhạc và kết nối với mọi người.<br>
-      Cảm ơn bạn đã ghé thăm!
+     Hello bro dã đến với trang bio của bodeptrai =)) 🎮<br>
+     Ở đây có tất cả trang cá nhân về mình.<br>
+     Cảm ơn bạn đã ghé thăm!
     </section>
 
     <div class="section-title">CONNECT WITH ME</div>
@@ -81,7 +81,31 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     const audio = document.getElementById('bgMusic');
     const btn = document.getElementById('musicBtn');
-    btn.addEventListener('click', async () => {
+    const audio = document.getElementById('bgMusic');
+const btn = document.getElementById('musicBtn');
+
+async function playMusic() {
+  try {
+    await audio.play();
+    btn.textContent = 'Ⅱ Tạm dừng nhạc';
+  } catch (error) {
+    btn.textContent = '♫ Bấm để bật nhạc';
+  }
+}
+
+btn.addEventListener('click', () => {
+  if (audio.paused) {
+    playMusic();
+  } else {
+    audio.pause();
+    btn.textContent = '♫ Bật nhạc nền';
+  }
+});
+
+document.addEventListener('click', function firstClick() {
+  if (audio.paused) playMusic();
+  document.removeEventListener('click', firstClick);
+});
       if (audio.paused) {
         try { await audio.play(); btn.textContent = 'Ⅱ Tạm dừng nhạc'; }
         catch { btn.textContent = 'Không tìm thấy music.mp3'; }
