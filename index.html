@@ -82,7 +82,9 @@
       radial-gradient(80% 60% at 50% 30%, rgba(20,40,80,.85), transparent 70%),
       #04060d;
     transition:opacity .6s ease;
+    animation:bootAway .6s ease 3.4s forwards;   /* dự phòng: không bao giờ đơ màn boot */
   }
+  @keyframes bootAway{to{opacity:0;visibility:hidden}}
   #boot.is-done{opacity:0;pointer-events:none}
   .boot__card{text-align:center}
   .boot__logo{
@@ -179,7 +181,7 @@
   .banner__info{min-width:0;flex:1}
   .name{
     position:relative;margin:0;
-    font-size:clamp(46px,11vw,66px);font-weight:900;letter-spacing:-.045em;line-height:.86;
+    font-size:clamp(32px,8vw,54px);font-weight:900;letter-spacing:-.045em;line-height:.9;
     background:linear-gradient(180deg,#ffffff 8%,#bfefff 46%,#7c8dff 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 18px rgba(63,242,255,.35));
@@ -308,8 +310,68 @@
     border-color:rgba(255,61,154,.45);
     box-shadow:0 0 26px -6px rgba(255,61,154,.6), inset 0 1px 0 rgba(255,255,255,.18);
   }
+  .music__foot{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:14px;flex-wrap:wrap;
+  }
+  .vol{display:flex;align-items:center;gap:9px;flex:1;min-width:150px}
+  .vol__btn{
+    flex:none;width:28px;height:28px;border-radius:9px;
+    display:grid;place-items:center;color:#9fe9ff;
+    background:rgba(63,242,255,.07);
+    border:1px solid rgba(120,220,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .18s ease, border-color .2s, color .2s, background .2s;
+  }
+  .vol__btn:hover{transform:scale(1.08);border-color:rgba(120,220,255,.55);color:#eaffff}
+  .vol__btn:active{transform:scale(.95)}
+  .vol__btn svg{width:15px;height:15px;display:block;fill:currentColor}
+  .vol__btn .ico-off{display:none}
+  .vol__btn.is-muted{color:#ff9ec6;border-color:rgba(255,61,154,.4);background:rgba(255,61,154,.08)}
+  .vol__btn.is-muted .ico-on{display:none}
+  .vol__btn.is-muted .ico-off{display:block}
+  .vol__range{
+    -webkit-appearance:none;appearance:none;
+    flex:1;width:100%;min-width:64px;height:4px;border-radius:99px;outline:none;
+    background:
+      linear-gradient(90deg,#3ff2ff,#ff3d9a) 0 0 / var(--p,70%) 100% no-repeat,
+      linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12));
+    cursor:pointer;
+  }
+  .vol__range::-webkit-slider-thumb{
+    -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+    background:#fff;border:2px solid #3ff2ff;
+    box-shadow:0 0 10px rgba(63,242,255,.85);
+    transition:transform .15s ease;
+  }
+  .vol__range::-webkit-slider-thumb:hover{transform:scale(1.18)}
+  .vol__range::-moz-range-thumb{
+    width:11px;height:11px;border-radius:50%;
+    background:#fff;border:2px solid #3ff2ff;
+    box-shadow:0 0 10px rgba(63,242,255,.85);
+  }
+  .vol__range::-moz-range-track{height:4px;border-radius:99px;background:rgba(255,255,255,.12)}
+  .vol__range::-moz-range-progress{height:4px;border-radius:99px;background:linear-gradient(90deg,#3ff2ff,#ff3d9a)}
+  .vol__val{
+    flex:none;width:34px;text-align:right;
+    font-size:10px;font-weight:800;letter-spacing:.06em;color:#6fa8c9;
+    font-variant-numeric:tabular-nums;
+  }
+  .music__ctrl{display:flex;align-items:center;gap:8px;flex:none}
+  .music__meta strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .skip{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;color:#9fe9ff;cursor:pointer;
+    background:rgba(14,21,42,.72);
+    border:1px solid rgba(120,220,255,.24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .2s ease, border-color .2s, color .2s, background .2s;
+  }
+  .skip svg{width:15px;height:15px;fill:currentColor;display:block}
+  .skip:hover{transform:scale(1.08);border-color:rgba(120,220,255,.6);color:#fff;background:rgba(63,242,255,.1)}
+  .skip:active{transform:scale(.94)}
   .yt-link{
-    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    display:inline-flex;align-items:center;gap:6px;margin-top:0;
     font-size:11.5px;letter-spacing:.08em;color:#6fa8c9;text-decoration:none;
     transition:color .2s;
   }
@@ -382,13 +444,40 @@
   /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(20px)}
   body.is-ready .reveal{animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+  /* dự phòng: nếu JS không chạy, nội dung vẫn tự hiện */
+  body:not(.is-ready) .reveal{
+    animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay:calc(3.2s + var(--d,0s));
+  }
   @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  /* ---------- nút lắc (mobile) ---------- */
+  .tilt-btn{
+    position:fixed;right:14px;bottom:14px;z-index:30;
+    display:none;align-items:center;gap:7px;
+    padding:9px 13px;border-radius:999px;
+    background:rgba(10,18,36,.86);
+    border:1px solid rgba(120,220,255,.34);
+    color:#d6f4ff;
+    font-family:inherit;font-size:10px;font-weight:800;
+    letter-spacing:.18em;text-transform:uppercase;
+    backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+    box-shadow:0 14px 32px -14px #000, 0 0 26px -12px rgba(63,242,255,.8);
+    transition:transform .2s ease, border-color .2s, opacity .3s;
+    touch-action:manipulation;
+  }
+  .tilt-btn svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tilt-btn:active{transform:scale(.94)}
+  .tilt-btn.is-hidden{display:none !important}
+  @media (pointer:coarse){
+    .tilt-btn{display:inline-flex}
+  }
+
   /* ---------- custom cursor ---------- */
   @media (pointer:fine){
-    body,a,button,[role=button]{cursor:none}
+    body,a,button,input,[role=button]{cursor:none}
     #cursor{display:block}
   }
-  body.has-pointer, body.has-pointer a, body.has-pointer button, body.has-pointer [role=button]{cursor:none}
+  body.has-pointer, body.has-pointer a, body.has-pointer button, body.has-pointer input, body.has-pointer [role=button]{cursor:none}
   body.has-pointer #cursor{display:block}
   #cursor{
     display:none;position:fixed;left:0;top:0;z-index:60;pointer-events:none;
@@ -435,8 +524,10 @@
   @keyframes ripple{to{width:80px;height:80px;opacity:0;border-color:rgba(120,230,255,0)}}
   /* ---------- responsive ---------- */
   @media (max-width:420px){
+    .play{width:44px;height:44px}
+    .skip{width:34px;height:34px}
     .banner__main{gap:12px}
-    .name{font-size:clamp(38px,13vw,52px)}
+    .name{font-size:clamp(30px,9.5vw,38px)}
     .social{padding:12px}
     .social__icon{width:40px;height:40px;border-radius:12px}
     .social__icon svg{width:20px;height:20px}
@@ -472,7 +563,7 @@
         </div>
         <div class="banner__main">
           <div class="avatar">
-            <img src="assets/ảnh.png" alt="Ảnh đại diện của Bo">
+            <img src="assets/avatar.png" alt="Ảnh đại diện của Bo">
           </div>
           <div class="banner__info">
             <h1 class="name" data-text="BO">BODEPTRY</h1>
@@ -497,20 +588,35 @@
       <section class="card music reveal tilt" id="musicCard" style="--d:.18s">
         <div class="music__row">
           <div class="cover">
-            <img src="assets/cover.jpg" alt="Ảnh bìa nhạc">
+            <img id="songCover" src="assets/thanh-do.jpg" alt="Ảnh bìa nhạc">
             <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="music__meta">
-            <span class="label">Nhạc nền</span>
-            <strong>Thành Đô</strong>
-            <small>YouTube</small>
+            <span class="label" id="songLabel">Nhạc nền · 1/3</span>
+            <strong id="songTitle">Thành Đô</strong>
+            <small id="songSub">GUrbane</small>
           </div>
-          <button class="play" id="playBtn" type="button" aria-label="Phát nhạc">
-            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-          </button>
+          <div class="music__ctrl">
+            <button class="play" id="playBtn" type="button" aria-label="Phát nhạc">
+              <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button class="skip" id="skipBtn" type="button" aria-label="Bài tiếp theo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8.6-7L6 5zm10.2 0H19v14h-2.8z"/></svg>
+            </button>
+          </div>
         </div>
-        <a class="yt-link" href="https://www.youtube.com/watch?v=pksbFdZF4s4" target="_blank" rel="noopener">Mở trên YouTube ↗</a>
+        <div class="music__foot">
+          <div class="vol">
+            <button class="vol__btn" id="muteBtn" type="button" aria-label="Tắt tiếng" aria-pressed="false">
+              <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M15.6 8.7a4.7 4.7 0 0 1 0 6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></svg>
+              <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <input class="vol__range" id="volRange" type="range" min="0" max="100" step="1" value="70" aria-label="Âm lượng">
+            <span class="vol__val" id="volVal">70%</span>
+          </div>
+          <a class="yt-link" id="ytLink" href="https://www.youtube.com/watch?v=pksbFdZF4s4" target="_blank" rel="noopener">Mở trên YouTube ↗</a>
+        </div>
         <iframe id="yt" class="yt" title="Nhạc nền YouTube"
           src="https://www.youtube.com/embed/pksbFdZF4s4?enablejsapi=1&autoplay=0&loop=1&playlist=pksbFdZF4s4&controls=0&rel=0&modestbranding=1&playsinline=1"
           allow="autoplay; encrypted-media" allowfullscreen></iframe>
@@ -552,6 +658,16 @@
       </footer>
     </main>
   </div>
+  <!-- nút bật hiệu ứng lắc trên điện thoại -->
+  <button id="tiltBtn" class="tilt-btn" type="button" aria-label="Bật hiệu ứng lắc theo điện thoại">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="7" y="3" width="10" height="18" rx="2.6"></rect>
+      <path d="M3.4 8.4a9.2 9.2 0 0 0 0 7.2"></path>
+      <path d="M20.6 8.4a9.2 9.2 0 0 1 0 7.2"></path>
+    </svg>
+    <span>Bật lắc</span>
+  </button>
+
   <!-- kính bám nước + giọt -->
   <canvas id="fog" aria-hidden="true"></canvas>
   <canvas id="drops" aria-hidden="true"></canvas>
@@ -946,23 +1062,78 @@
   });
   window.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); });
   document.addEventListener('pointerover', function (e) {
-    if (e.target.closest && e.target.closest('a,button')) cursor.classList.add('is-hover');
+    if (e.target.closest && e.target.closest('a,button,input')) cursor.classList.add('is-hover');
   });
   document.addEventListener('pointerout', function (e) {
-    if (e.target.closest && e.target.closest('a,button')) cursor.classList.remove('is-hover');
+    if (e.target.closest && e.target.closest('a,button,input')) cursor.classList.remove('is-hover');
   });
+  /* ---------- lắc lư trên điện thoại ---------- */
+  var touchMode = false;   // đã có nguồn lắc (gyro / ngón tay)
+  var gyroOn = false;
+  var gyroBase = null;
+  var tiltBtn = document.getElementById('tiltBtn');
+
+  function hideTiltBtn() {
+    if (tiltBtn) tiltBtn.classList.add('is-hidden');
+  }
+
+  function onOrient(e) {
+    if (e.beta === null || e.gamma === null) return;
+    if (!gyroOn) { gyroOn = true; hideTiltBtn(); }
+    if (gyroBase === null) gyroBase = { b: e.beta, g: e.gamma };
+    mx = clamp((e.gamma - gyroBase.g) / 35, -1, 1) * 0.9;
+    my = clamp((e.beta - gyroBase.b) / 35, -1, 1) * 0.9;
+    touchMode = true;
+  }
+
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', onOrient);
+  }
+
+  if (tiltBtn) {
+    tiltBtn.addEventListener('click', function () {
+      touchMode = true;
+      var D = window.DeviceOrientationEvent;
+      if (D && typeof D.requestPermission === 'function') {
+        D.requestPermission().then(function (res) {
+          if (res === 'granted') window.addEventListener('deviceorientation', onOrient);
+          hideTiltBtn();
+        }).catch(function () { hideTiltBtn(); });
+      } else {
+        hideTiltBtn();
+      }
+    });
+  }
+
+  // dự phòng: lắc theo ngón tay khi máy không có con quay hồi chuyển
+  window.addEventListener('touchmove', function (e) {
+    if (gyroOn) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    mx = clamp(t.clientX / Math.max(W, 1) - 0.5, -1, 1);
+    my = 0;            // chỉ lắc ngang, tránh lag khi cuộn trang dọc
+    touchMode = true;
+  }, { passive: true });
+
+  window.addEventListener('touchend', function () {
+    if (gyroOn) return;
+    mx = 0; my = 0;
+  });
+
   /* ---------- lắc lư theo chuột ---------- */
   function updateSway() {
     cx += (mx - cx) * 0.055;
     cy += (my - cy) * 0.055;
-    if (scene && finePointer && !reduce) {
+    var swayOn = (finePointer || touchMode) && !reduce;
+    var k = finePointer ? 1 : 0.9;      // mobile lắc nhẹ hơn một chút
+    if (scene && swayOn) {
       scene.style.transform =
-        'perspective(1400px) rotateY(' + (cx * 5).toFixed(3) + 'deg) rotateX(' + (-cy * 4).toFixed(3) + 'deg)' +
-        ' translate3d(' + (cx * 14).toFixed(2) + 'px,' + (cy * 10).toFixed(2) + 'px,0)';
+        'perspective(1400px) rotateY(' + (cx * 5 * k).toFixed(3) + 'deg) rotateX(' + (-cy * 4 * k).toFixed(3) + 'deg)' +
+        ' translate3d(' + (cx * 14 * k).toFixed(2) + 'px,' + (cy * 10 * k).toFixed(2) + 'px,0)';
     }
-    if (sky && finePointer && !reduce) {
+    if (sky && swayOn) {
       sky.style.transform =
-        'translate3d(' + (-cx * 18).toFixed(2) + 'px,' + (-cy * 12).toFixed(2) + 'px,0) scale(1.07)';
+        'translate3d(' + (-cx * 18 * k).toFixed(2) + 'px,' + (-cy * 12 * k).toFixed(2) + 'px,0) scale(1.07)';
     }
     if (finePointer) {
       dx += (px - dx) * 0.55;
@@ -988,24 +1159,129 @@
       el.style.setProperty('--rx', '0deg');
     });
   });
+  /* ---------- âm lượng ---------- */
+  var volRange = document.getElementById('volRange');
+  var volVal = document.getElementById('volVal');
+  var muteBtn = document.getElementById('muteBtn');
+  var volume = 70;
+  var muted = false;
+
+  function paintVolume() {
+    if (volRange) {
+      volRange.style.setProperty('--p', volume + '%');
+      volRange.setAttribute('aria-valuetext', volume + '%');
+    }
+    if (volVal) volVal.textContent = volume + '%';
+    if (muteBtn) {
+      var off = muted || volume === 0;
+      muteBtn.classList.toggle('is-muted', off);
+      muteBtn.setAttribute('aria-pressed', off ? 'true' : 'false');
+      muteBtn.setAttribute('aria-label', off ? 'Bật tiếng' : 'Tắt tiếng');
+    }
+  }
+
+  function applyVolume() {
+    if (muted || volume === 0) {
+      ytCommand('mute');
+    } else {
+      ytCommand('unMute');
+      ytCommand('setVolume', [volume]);
+    }
+  }
+
+  if (volRange) {
+    volRange.addEventListener('input', function () {
+      volume = parseInt(volRange.value, 10) || 0;
+      if (volume > 0) muted = false;
+      paintVolume();
+      applyVolume();
+    });
+  }
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      muted = !muted;
+      if (!muted && volume === 0) {
+        volume = 40;
+        if (volRange) volRange.value = '40';
+      }
+      paintVolume();
+      applyVolume();
+    });
+  }
+  paintVolume();
+
   /* ---------- nhạc YouTube ---------- */
   var yt = document.getElementById('yt');
   var playBtn = document.getElementById('playBtn');
+  var skipBtn = document.getElementById('skipBtn');
   var musicCard = document.getElementById('musicCard');
+  var songTitle = document.getElementById('songTitle');
+  var songSub = document.getElementById('songSub');
+  var songLabel = document.getElementById('songLabel');
+  var songCover = document.getElementById('songCover');
+  var ytLink = document.getElementById('ytLink');
   var playing = false;
-  function ytCommand(fn) {
+  var songIndex = 0;
+  var volTimer = null;
+
+  var playlist = [
+    { id: 'pksbFdZF4s4', title: 'Thành Đô', sub: 'GUrbane', cover: 'assets/thanh-do.jpg' },
+    { id: 'i7ZyZHIY2Jw', title: 'Dự báo thời tiết hôm nay mưa', sub: 'GREY D', cover: 'assets/nhac-2.jpg' },
+    { id: 'LIKOvbJ-DZg', title: 'Vết Thương', sub: 'fishy', cover: 'assets/nhac-3.jpg' }
+  ];
+
+  function ytCommand(fn, args) {
     if (yt && yt.contentWindow) {
-      yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn }), '*');
+      yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*');
     }
   }
+
+  function paintSong() {
+    var item = playlist[songIndex];
+    if (songTitle) songTitle.textContent = item.title;
+    if (songSub) songSub.textContent = item.sub;
+    if (songLabel) songLabel.textContent = 'Nhạc nền · ' + (songIndex + 1) + '/' + playlist.length;
+    if (songCover) songCover.src = item.cover;
+    if (ytLink) ytLink.href = 'https://www.youtube.com/watch?v=' + item.id;
+  }
+
+  function loadSong(i, autoplay) {
+    songIndex = ((i % playlist.length) + playlist.length) % playlist.length;
+    var item = playlist[songIndex];
+    if (yt) {
+      yt.src = 'https://www.youtube.com/embed/' + item.id +
+        '?enablejsapi=1&autoplay=' + (autoplay ? 1 : 0) +
+        '&loop=1&playlist=' + item.id +
+        '&controls=0&rel=0&modestbranding=1&playsinline=1';
+    }
+    paintSong();
+    if (musicCard) musicCard.classList.toggle('is-playing', autoplay);
+    if (playBtn) playBtn.setAttribute('aria-label', autoplay ? 'Tạm dừng nhạc' : 'Phát nhạc');
+
+    // player mới reset âm lượng -> áp lại sau khi sẵn sàng
+    if (volTimer) window.clearTimeout(volTimer);
+    volTimer = window.setTimeout(applyVolume, 900);
+  }
+
+  paintSong();
+
   if (playBtn) {
     playBtn.addEventListener('click', function () {
       playing = !playing;
+      applyVolume();
       ytCommand(playing ? 'playVideo' : 'pauseVideo');
       if (musicCard) musicCard.classList.toggle('is-playing', playing);
       playBtn.setAttribute('aria-label', playing ? 'Tạm dừng nhạc' : 'Phát nhạc');
     });
   }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', function () {
+      playing = true;
+      loadSong(songIndex + 1, true);
+    });
+  }
+
   /* ---------- vòng lặp chính ---------- */
   var last = performance.now();
   var fogTimer = 0;
