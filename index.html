@@ -76,7 +76,9 @@ text-rendering: optimizeLegibility;
   100% { background-position: 20px 180px, -20px 200px, 15px 160px, -10px 190px, 20px 170px; }
 }
 
-.container {
+.container {transform-style: preserve-3d;
+will-change: transform;
+transition: transform 0.15s ease-out;
   position: relative;
   z-index: 2;
   width: min(900px, 92%);
@@ -527,20 +529,31 @@ function animateMeteors() {
 
 animateMeteors();
 
-// Banner lắc nhẹ theo chuột
-const banner = document.getElementById("banner");
+// TOÀN BỘ WEBSITE LẮC THEO CHUỘT
+const page = document.querySelector(".container");
 
 document.addEventListener("mousemove", (e) => {
+  if (window.innerWidth <= 600) return;
+
   const x = (e.clientX / window.innerWidth - 0.5);
   const y = (e.clientY / window.innerHeight - 0.5);
 
-  banner.style.transform =
-    `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+  const rotateY = x * 4;
+  const rotateX = -y * 4;
+
+  page.style.transform = `
+    perspective(1200px)
+    rotateX(${rotateX}deg)
+    rotateY(${rotateY}deg)
+  `;
 });
 
 document.addEventListener("mouseleave", () => {
-  banner.style.transform =
-    "perspective(900px) rotateY(0deg) rotateX(0deg)";
+  page.style.transform = `
+    perspective(1200px)
+    rotateX(0deg)
+    rotateY(0deg)
+  `;
 });
 </script>
 
