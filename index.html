@@ -1085,7 +1085,7 @@
           <div class="photos__inner">
             <div class="photos__bar">
               <button type="button" class="pm-open" id="photoOpen">Chụp ảnh</button>
-              <span class="photos__tip">Ảnh giữ 12 tiếng · tự ẩn ảnh phản cảm</span>
+              <span class="photos__tip">Ảnh giữ 12 tiếng · bấm vào ảnh để xem hoặc xoá</span>
             </div>
             <div class="photos__grid" id="photosGrid"></div>
             <p class="photos__empty" id="photosEmpty">Chưa có ảnh nào — chụp tấm đầu tiên đi!</p>
@@ -2893,10 +2893,9 @@
 
   /* ==================== ẢNH CỘNG ĐỒNG ==================== */
   try {
-    var PHOTO_TOPIC = 'bodeptry-photo-v3';
+    var PHOTO_TOPIC = 'bodeptry-photo-v4';
     var PHOTO_URL = 'https://ntfy.sh/' + PHOTO_TOPIC;
     var HIDDEN_KEY = 'bo-photo-hidden-v1';
-    var SKIN_LIMIT = 0.3;
 
     var photosCard = document.getElementById('photosCard');
     var photosToggle = document.getElementById('photosToggle');
@@ -2951,23 +2950,6 @@
       try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(hiddenIds.slice(-200))); } catch (e) {}
     }
     function isHidden(id) { return hiddenIds.indexOf(id) !== -1; }
-
-    /* ---------- kiểm tra ảnh nhạy cảm ---------- */
-    function skinRatio(canvas) {
-      try {
-        var ctx = canvas.getContext('2d');
-        var w = canvas.width, h = canvas.height;
-        var d = ctx.getImageData(0, 0, w, h).data;
-        var skin = 0, total = 0;
-        for (var i = 0; i < d.length; i += 4) {
-          var r = d[i], g = d[i + 1], b = d[i + 2];
-          total++;
-          var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-          if (r > 60 && g > 40 && b > 20 && (mx - mn) > 12 && r > g && g > b && (r - g) > 8) skin++;
-        }
-        return total ? skin / total : -1;
-      } catch (e) { return -1; }
-    }
 
     /* ---------- upload + metadata ---------- */
     function uploadPhoto(blob, cb) {
@@ -3040,15 +3022,6 @@
       img.loading = 'lazy';
       img.crossOrigin = 'anonymous';
       img.src = m.u;
-
-      img.addEventListener('load', function () {
-        try {
-          var c = document.createElement('canvas');
-          c.width = 64; c.height = 64;
-          c.getContext('2d').drawImage(img, 0, 0, 64, 64);
-          if (skinRatio(c) > SKIN_LIMIT) hidePhoto(id, true);
-        } catch (e) {}
-      });
 
       var cap = document.createElement('figcaption');
       cap.textContent = (m.n || 'Ẩn danh') + ' · ' + hhmm(m.t);
@@ -3144,20 +3117,26 @@
         setPhotoHint('Trình duyệt không hỗ trợ camera — chọn ảnh có sẵn nhé.');
         return;
       }
+      function camOk(s) {
+        stream = s;
+        if (photoVideo) {
+          photoVideo.srcObject = s;
+          photoVideo.style.display = 'block';
+        }
+        setPhotoHint('');
+      }
+      // ưu tiên camera sau, nếu không có thì dùng camera bất kỳ
       navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 720 } },
+        video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false
       })
-        .then(function (s) {
-          stream = s;
-          if (photoVideo) {
-            photoVideo.srcObject = s;
-            photoVideo.style.display = 'block';
-          }
-          setPhotoHint('');
-        })
+        .then(camOk)
         .catch(function () {
-          setPhotoHint('Không mở được camera — chọn ảnh có sẵn nhé.');
+          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(camOk)
+            .catch(function () {
+              setPhotoHint('Không mở được camera — chọn ảnh có sẵn nhé.');
+            });
         });
     }
 
@@ -3216,11 +3195,6 @@
         c.width = cw; c.height = ch;
         c.getContext('2d').drawImage(photoVideo, 0, 0, cw, ch);
 
-        var ratio = skinRatio(c);
-        if (ratio > SKIN_LIMIT) {
-          setPhotoWarn('Ảnh có vẻ phản cảm — không đăng được. Chụp ảnh khác nhé.');
-          return;
-        }
         c.toBlob(function (blob) {
           if (!blob) { setPhotoWarn('Chụp không thành công, thử lại nhé.'); return; }
           lastBlob = blob; lastW = cw; lastH = ch;
@@ -3247,12 +3221,6 @@
           var c = document.createElement('canvas');
           c.width = cw; c.height = ch;
           c.getContext('2d').drawImage(img, 0, 0, cw, ch);
-          var ratio = skinRatio(c);
-          if (ratio > SKIN_LIMIT) {
-            setPhotoWarn('Ảnh có vẻ phản cảm — không đăng được. Chọn ảnh khác nhé.');
-            URL.revokeObjectURL(url);
-            return;
-          }
           c.toBlob(function (blob) {
             lastBlob = blob; lastW = cw; lastH = ch;
             showPreview(blob);
